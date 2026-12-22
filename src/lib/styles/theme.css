@@ -1,0 +1,70 @@
+/* 1. Remove default spacing */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 2. Make sizing predictable */
+html {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    line-height: 1.5;
+}
+
+/* 3. Remove default typography */
+h1, h2, h3, h4, h5, h6,
+p, blockquote, figure {
+    margin: 0;
+}
+
+/* 4. Remove default list styling */
+ul, ol {
+    list-style: none;
+}
+
+/* 5. Make form elements inherit typography */
+input, button, textarea, select {
+    font: inherit;
+}
+
+/* 6. Remove default button styling */
+button {
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+/* 7. Make images predictable */
+img, picture, video, canvas, svg {
+    display: block;
+    max-width: 100%;
+}
+
+:root {
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-text-size-adjust: 100%;
+
+    font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",sans-serif;
+
+    --bg0: #151517;
+    --bg: #1a1a1d;
+    --bg1: #212124;
+    --txt: #f3f4f6;
+    --th1: #3B1C32;
+    --th2: #6A1E55;
+    --th3: #A64D79;
+
+    font-size: 16px;
+
+    background-color: var(--bg);
+    color: var(--txt);
+}
