@@ -36,6 +36,6 @@
   }
 
   .toggle[aria-pressed='true'] {
-    background: var(--th1);
+    background: var(--th2);
   }
 </style>
