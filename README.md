@@ -1,4 +1,4 @@
-amazing app not done
+Amazing app, not done!
 
-Dehtsch
+Deutsch:
 Wunderbare App, nicht Fertig!
