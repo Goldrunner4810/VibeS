@@ -8,10 +8,18 @@
   let renderedMd: string = $derived(marked.parse(textContents, { async: false }) as string);
 
   let container: HTMLElement;
-  let split = $state(50); // width of the left pane in percent
+  let split = $state(50);
+
+  let {
+    editmode = $bindable(false),
+    path
+  }: {
+    editmode?:boolean;
+    path:string;
+  } = $props();
 
   function startResize(e: PointerEvent) {
-    e.preventDefault(); // no text selection while dragging
+    e.preventDefault();
     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
   }
 
@@ -34,17 +42,17 @@
 </script>
 
 <main bind:this={container}>
-  <textarea class="pane" style:flex-basis="calc({split}% - 3px)" bind:value={textContents}></textarea>
-
-  <div
-    class="handle"
-    role="separator"
-    aria-orientation="vertical"
-    onpointerdown={startResize}
-    onpointermove={resize}
-    ondblclick={() => (split = 50)}
-  ></div>
-
+  {#if editmode}
+      <textarea class="pane" style:flex-basis="calc({split}% - 3px)" bind:value={textContents}></textarea>
+      <div
+        class="handle"
+        role="separator"
+        aria-orientation="vertical"
+        onpointerdown={startResize}
+        onpointermove={resize}
+        ondblclick={() => (split = 50)}
+      ></div>
+  {/if}
   <div class="pane preview">
     {@html renderedMd}
   </div>

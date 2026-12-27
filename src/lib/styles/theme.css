@@ -61,7 +61,7 @@ img, picture, video, canvas, svg {
     -moz-osx-font-smoothing: grayscale;
     -webkit-text-size-adjust: 100%;
 
-    font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",sans-serif;
+    font-family: sans-serif;
 
     --bg0: #151517;
     --bg: #1a1a1d;
@@ -71,7 +71,6 @@ img, picture, video, canvas, svg {
     --th2: #6A1E55;
     --th3: #A64D79;
 
-    font-size: 16px;
 
     background-color: var(--bg);
     color: var(--txt);

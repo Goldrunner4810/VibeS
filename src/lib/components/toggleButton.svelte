@@ -1,6 +1,5 @@
 <script lang="ts">
     import type { Component } from 'svelte';
-    import '$lib/styles/theme.css';
 
     let {
       icon: Icon,
