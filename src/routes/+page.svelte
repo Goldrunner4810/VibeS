@@ -4,11 +4,27 @@
   import MdRender from '$lib/components/mdRender.svelte';
   import TextArea from '$lib/components/txtEdit.svelte';
   import SplitPane from '$lib/components/splitPane.svelte';
+  import FileOperations from '$lib/scripts/fileOperation.svelte';
   import { Menu, Bot, SquarePen, Share, Disc, ChevronDown } from '@lucide/svelte';
+  import { onMount } from 'svelte';
 
   let menu = $state(false);
   let edit = $state(false);
-  let text = $state("testtext")
+  let text = $state("Something Has gone Horribly wrong.");
+  let path = "/Users/simon/Projects/studyapp/test.md"
+  const fileOps = new FileOperations();
+
+  onMount(() => {
+    init();
+  });
+
+  async function init() {
+    text = await fileOps.loadFile(path);
+  }
+  async function save() {
+    await fileOps.writeFile(path, text);
+  }
+
 </script>
 
 {#snippet mdArea()}
@@ -27,23 +43,31 @@
         <ToggleButton icon={Menu} bind:pressed={menu} label="Menu" />
         <ToggleButton icon={SquarePen} bind:pressed={edit} label="Edit" />
         {#if edit}
-            <ToggleButton icon={Disc} label="Save" />
+            <button onclick={save}><Disc size="16"></Disc></button>
         {/if}
         <div class="projectselect">
             <p>Open Project</p>
             <ToggleButton icon={ChevronDown} label="Change Project" />
         </div>
+        <div class="spacer"></div>
         <ToggleButton icon={Bot} label="MCP" />
         <ToggleButton icon={Share} label="Export" />
     </nav>
     <div class="splitpane">
-        <SplitPane panes={[testArea, txtArea, mdArea]}></SplitPane>
+        {#key `${menu}-${edit}`}
+            <SplitPane panes={[
+                ...(menu ? [testArea] : []),
+                ...(edit ? [txtArea] : []),
+                mdArea
+            ]}></SplitPane>
+        {/key}
     </div>
 
 </main>
 
 <style>
     nav {
+        position: relative;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -53,13 +77,28 @@
         width: 100%;
         padding: 4px;
     }
+    button {
+        border: none;
+        padding: 4px;
+        color: var(--txt);
+        border-radius: 5px;
+        background: transparent;
+        cursor: pointer;
+    }
     .projectselect {
-        flex: 1;
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 1;
+
         display: flex;
-        flex-direction: row;
-        justify-content: center;
         align-items: center;
         gap: 4px;
+        white-space: nowrap;
+    }
+    .spacer {
+        flex: 1;
     }
     .container {
         display: flex;
