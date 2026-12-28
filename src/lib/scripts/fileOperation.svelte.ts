@@ -1,6 +1,12 @@
 import { readTextFile, writeTextFile, readDir } from '@tauri-apps/plugin-fs';
+import { homeDir, join } from '@tauri-apps/api/path';
 
 export default class FileOperations {
+
+  async getProjectsDirectory(): Promise<string> {
+      return await join(await homeDir(), 'vibesprojects');
+  }
+
   async loadFile(path: string): Promise<string> {
     try {
       return await readTextFile(path);
