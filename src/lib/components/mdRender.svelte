@@ -1,9 +1,9 @@
 <script lang="ts">
     import { marked } from 'marked';
     import DOMPurify from 'dompurify';
+    import { appState } from '$lib/scripts/appState.svelte';
 
-    let { txt }: { txt: string } = $props();
-    let renderedMd: string = $derived(DOMPurify.sanitize(marked.parse(txt, { async: false })) as string);
+    let renderedMd: string = $derived(DOMPurify.sanitize(marked.parse(appState.text, { async: false })) as string);
 </script>
 <main>
     {@html renderedMd}

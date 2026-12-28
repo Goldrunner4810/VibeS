@@ -5,37 +5,52 @@
   import TextArea from '$lib/components/txtEdit.svelte';
   import SideBar from '$lib/components/sideBar.svelte';
   import SplitPane from '$lib/components/splitPane.svelte';
-  import FileOperations from '$lib/scripts/fileOperation.svelte';
+  import { appState, initializeAppState, saveSelectedFile } from '$lib/scripts/appState.svelte';
   import { Menu, Bot, SquarePen, Share, Disc, ChevronDown } from '@lucide/svelte';
   import { onMount } from 'svelte';
 
-  let menu = $state(true);
-  let edit = $state(false);
-  let text = $state("Something Has gone Horribly wrong.");
-  let path = "/Users/simon/Projects/studyapp/testproject/materials/test.md"
-  const fileOps = new FileOperations();
-
   onMount(() => {
-    init();
+    initializeAppState();
   });
 
-  async function init() {
-    text = await fileOps.loadFile(path);
-  }
-  async function save() {
-    await fileOps.writeFile(path, text);
-  }
+  const panes = $derived.by(() => {
+    const list = [];
+    if (appState.menu && appState.selectedProject != '') {
+      list.push(sideBar);
+    }
+
+    if (appState.edit && appState.selectedFile != '') {
+      list.push(txtArea);
+    }
+
+    if (appState.selectedFile != '') {
+      list.push(mdArea);
+    } else if (appState.selectedProject == '') {
+      list.push(noProject);
+    } else {
+      list.push(empty);
+    }
+
+    return list;
+  });
 
 </script>
 
 {#snippet mdArea()}
-	<MdRender txt={text}></MdRender>
+	<MdRender></MdRender>
 {/snippet}
 {#snippet txtArea()}
-	<TextArea bind:txt={text}></TextArea>
+	<TextArea></TextArea>
 {/snippet}
-{#snippet testArea()}
-	<h1>Test</h1>
+{#snippet noProject()}
+    <div style="height: 100%; display: flex; justify-content: center; align-items: center;">
+        <p>Open a Project</p>
+    </div>
+{/snippet}
+{#snippet empty()}
+    <div style="height: 100%; display: flex; justify-content: center; align-items: center;">
+        <p>wow so empty ('' ° ⌂ ° )</p>
+    </div>
 {/snippet}
 {#snippet sideBar()}
 	<SideBar></SideBar>
@@ -44,13 +59,17 @@
 <main class="container">
 
     <nav>
-        <ToggleButton icon={Menu} bind:pressed={menu} label="Menu" />
-        <ToggleButton icon={SquarePen} bind:pressed={edit} label="Edit" />
-        {#if edit}
-            <button onclick={save}><Disc size="16"></Disc></button>
+        <ToggleButton icon={Menu} bind:pressed={appState.menu} label="Menu" />
+        <ToggleButton icon={SquarePen} bind:pressed={appState.edit} label="Edit" />
+        {#if appState.edit && appState.selectedFile != ''}
+            <button onclick={saveSelectedFile}><Disc size="16"></Disc></button>
         {/if}
         <div class="projectselect">
-            <p>Open Project</p>
+            {#if appState.selectedProject == ''}
+                <p>Open Project</p>
+            {:else}
+                <p>{ appState.selectedProject }</p>
+            {/if}
             <ToggleButton icon={ChevronDown} label="Change Project" />
         </div>
         <div class="spacer"></div>
@@ -58,12 +77,8 @@
         <ToggleButton icon={Share} label="Export" />
     </nav>
     <div class="splitpane">
-        {#key `${menu}-${edit}`}
-            <SplitPane panes={[
-                ...(menu ? [sideBar] : []),
-                ...(edit ? [txtArea] : []),
-                mdArea
-            ]}></SplitPane>
+        {#key panes}
+            <SplitPane panes={panes}></SplitPane>
         {/key}
     </div>
 

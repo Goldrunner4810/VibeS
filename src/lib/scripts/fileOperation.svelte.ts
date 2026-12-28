@@ -33,4 +33,14 @@ export default class FileOperations {
     }
     return files;
   }
+  async listFolders(path: string): Promise<string[]> {
+    let result = await readDir(path);
+    let files: string[] = [];
+    for (const entry of result) {
+      if (entry.isDirectory) {
+        files.push(entry.name);
+      }
+    }
+    return files;
+  }
 }

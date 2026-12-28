@@ -1,9 +1,8 @@
 <script lang="ts">
-    let { txt = $bindable("") }: { txt: string } = $props();
-
+    import { appState } from '$lib/scripts/appState.svelte';
 </script>
 <main>
-    <textarea bind:value={txt}></textarea>
+    <textarea bind:value={appState.text}></textarea>
 </main>
 <style>
     main {
