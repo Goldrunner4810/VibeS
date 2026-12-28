@@ -1,4 +1,4 @@
-import { readTextFile, writeTextFile } from '@tauri-apps/plugin-fs';
+import { readTextFile, writeTextFile, readDir } from '@tauri-apps/plugin-fs';
 
 export default class FileOperations {
   async loadFile(path: string): Promise<string> {
@@ -16,5 +16,15 @@ export default class FileOperations {
     } catch (e) {
       console.error("Error Loading File", e)
     }
+  }
+  async listFiles(path: string): Promise<string[]> {
+    let result = await readDir(path);
+    let files: string[] = [];
+    for (const entry of result) {
+      if (entry.isFile) {
+        files.push(entry.name);
+      }
+    }
+    return files;
   }
 }

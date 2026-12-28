@@ -3,15 +3,16 @@
   import ToggleButton from '$lib/components/toggleButton.svelte';
   import MdRender from '$lib/components/mdRender.svelte';
   import TextArea from '$lib/components/txtEdit.svelte';
+  import SideBar from '$lib/components/sideBar.svelte';
   import SplitPane from '$lib/components/splitPane.svelte';
   import FileOperations from '$lib/scripts/fileOperation.svelte';
   import { Menu, Bot, SquarePen, Share, Disc, ChevronDown } from '@lucide/svelte';
   import { onMount } from 'svelte';
 
-  let menu = $state(false);
+  let menu = $state(true);
   let edit = $state(false);
   let text = $state("Something Has gone Horribly wrong.");
-  let path = "/Users/simon/Projects/studyapp/test.md"
+  let path = "/Users/simon/Projects/studyapp/testproject/materials/test.md"
   const fileOps = new FileOperations();
 
   onMount(() => {
@@ -36,6 +37,9 @@
 {#snippet testArea()}
 	<h1>Test</h1>
 {/snippet}
+{#snippet sideBar()}
+	<SideBar></SideBar>
+{/snippet}
 
 <main class="container">
 
@@ -56,7 +60,7 @@
     <div class="splitpane">
         {#key `${menu}-${edit}`}
             <SplitPane panes={[
-                ...(menu ? [testArea] : []),
+                ...(menu ? [sideBar] : []),
                 ...(edit ? [txtArea] : []),
                 mdArea
             ]}></SplitPane>

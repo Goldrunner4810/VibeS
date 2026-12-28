@@ -11,11 +11,15 @@
     "fs:default",
     {
       "identifier": "fs:allow-read-text-file",
-      "allow": [{ "path": "$HOME/Projects/studyapp/**" }]
+      "allow": [{ "path": "$HOME/Projects/studyapp/testproject/**" }]
     },
     {
       "identifier": "fs:allow-write-text-file",
-      "allow": [{ "path": "$HOME/Projects/studyapp/**" }]
+      "allow": [{ "path": "$HOME/Projects/studyapp/testproject/**" }]
+    },
+    {
+      "identifier": "fs:allow-read-dir",
+      "allow": [{ "path": "$HOME/Projects/studyapp/testproject/**" }]
     }
   ]
 }
