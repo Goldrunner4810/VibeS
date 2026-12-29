@@ -20,7 +20,9 @@
     "@tauri-apps/plugin-fs": "^2.8.0",
     "@tauri-apps/plugin-opener": "^2",
     "dompurify": "^3.5.2",
-    "marked": "^18.4.3"
+    "highlight.js": "^11.13.0",
+    "marked": "^18.4.3",
+    "marked-highlight": "^2.2.4"
   },
   "devDependencies": {
     "@sveltejs/adapter-static": "^3.0.10",
