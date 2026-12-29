@@ -11,15 +11,50 @@
     "fs:default",
     {
       "identifier": "fs:allow-read-text-file",
-      "allow": [{ "path": "$HOME/vibesprojects/**" }]
+      "allow": [
+        {
+          "path": "$HOME/vibesprojects/**"
+        }
+      ]
     },
     {
       "identifier": "fs:allow-write-text-file",
-      "allow": [{ "path": "$HOME/vibesprojects/**" }]
+      "allow": [
+        {
+          "path": "$HOME/vibesprojects/**"
+        }
+      ]
     },
     {
       "identifier": "fs:allow-read-dir",
-      "allow": [{ "path": "$HOME/vibesprojects/**" }]
-    }
+      "allow": [
+        {
+          "path": "$HOME/vibesprojects/**"
+        }
+      ]
+    },
+    {
+      "identifier": "fs:allow-exists",
+      "allow": [
+        {
+          "path": "$HOME/vibesprojects/**"
+        },
+        {
+          "path": "$HOME/vibesprojects"
+        }
+      ]
+    },
+    {
+      "identifier": "fs:allow-mkdir",
+      "allow": [
+        {
+          "path": "$HOME/vibesprojects/**"
+        },
+        {
+          "path": "$HOME/vibesprojects"
+        }
+      ]
+    },
+    "dialog:default"
   ]
 }

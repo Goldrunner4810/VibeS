@@ -6,10 +6,12 @@
   import SideBar from '$lib/components/sideBar.svelte';
   import SplitPane from '$lib/components/splitPane.svelte';
   import { appState, initializeAppState, saveSelectedFile } from '$lib/scripts/appState.svelte';
+  import { makeProjectPath } from '$lib/scripts/launch.svelte';
   import { Menu, Bot, SquarePen, Share, Disc, ChevronDown } from '@lucide/svelte';
   import { onMount } from 'svelte';
 
   onMount(() => {
+    makeProjectPath();
     initializeAppState();
   });
 

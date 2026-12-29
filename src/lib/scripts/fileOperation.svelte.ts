@@ -1,5 +1,6 @@
-import { readTextFile, writeTextFile, readDir } from '@tauri-apps/plugin-fs';
+import { readTextFile, writeTextFile, readDir, mkdir, exists } from '@tauri-apps/plugin-fs';
 import { homeDir, join } from '@tauri-apps/api/path';
+import { message } from '@tauri-apps/plugin-dialog';
 
 export default class FileOperations {
 
@@ -11,8 +12,20 @@ export default class FileOperations {
     try {
       return await readTextFile(path);
     } catch (e) {
-      console.error("Error Loading File", e)
-      return "Error Loading File";
+      await message(''+e, { title: 'Error loading File', kind: 'error' });
+      return "";
+    }
+  }
+
+  async checkIfExists(path: string): Promise<boolean> {
+    return await exists(path);
+  }
+
+  async makeFolder(path: string) {
+    try {
+      await mkdir(path);
+    } catch (e) {
+      await message(''+e, { title: 'Error creating Directory', kind: 'error' });
     }
   }
 
@@ -20,7 +33,7 @@ export default class FileOperations {
     try {
       return await writeTextFile(path, content);
     } catch (e) {
-      console.error("Error Loading File", e)
+      await message(''+e, { title: 'Error writing File', kind: 'error' });
     }
   }
   async listFiles(path: string): Promise<string[]> {

@@ -15,4 +15,4 @@ text **bold** _italic_ `code`
 System.out.println("Hello World!");
 ```
 [repo](https://github.com/Goldrunner4810/VibeS)
-![placeholder](../assets/test.png "placeholder")
+![placeholder](test.png "placeholder")
