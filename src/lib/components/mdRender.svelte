@@ -5,6 +5,7 @@
     import { markedHighlight } from 'marked-highlight';
     import hljs from 'highlight.js';
     import 'highlight.js/styles/tokyo-night-dark.css';
+    import '$lib/styles/markdown.css';
 
     const marked = new Marked(
       markedHighlight({
@@ -20,10 +21,16 @@
     let renderedMd: string = $derived(DOMPurify.sanitize(marked.parse(appState.text, { async: false })) as string);
 </script>
 <main>
-    {@html renderedMd}
+    <div class="md">
+        {@html renderedMd}
+    </div>
 </main>
 <style>
     main {
-        margin: 5px;
+        padding-left: 10px;
+        padding-right: 10px;
+        width: 100%;
+        display: flex;
+        justify-content: center;
     }
 </style>

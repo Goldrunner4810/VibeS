@@ -16,3 +16,9 @@ System.out.println("Hello World!");
 ```
 [repo](https://github.com/Goldrunner4810/VibeS)
 ![placeholder](test.png "placeholder")
+
+| test | wow    | i  |
+|------|--------|----|
+| love | tables | <3 |
+| 1    | 2      | 3  |
+| 4    | 5      | 6  |
